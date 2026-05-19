@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Phan Công Khoa</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<!-- FONT -->
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- ICON -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Be Vietnam Pro',sans-serif;
+}
+
+body{
+    background:
+    radial-gradient(circle at top left,#1a1a40,transparent 30%),
+    radial-gradient(circle at bottom right,#111133,transparent 30%),
+    #050505;
+
+    color:white;
+
+    min-height:100vh;
+
+    overflow:hidden;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:40px;
+}
+
+/* ========================= */
+/* Animated Background */
+/* ========================= */
+
+.bg{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    z-index:0;
+}
+
+.blur{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(120px);
+
+    opacity:0.35;
+
+    animation:float 12s ease-in-out infinite;
+}
+
+.blur1{
+    width:400px;
+    height:400px;
+
+    background:#6c5ce7;
+
+    top:-100px;
+    left:-100px;
+}
+
+.blur2{
+    width:350px;
+    height:350px;
+
+    background:#00b894;
+
+    bottom:-100px;
+    right:-80px;
+
+    animation-delay:3s;
+}
+
+.blur3{
+    width:300px;
+    height:300px;
+
+    background:#0984e3;
+
+    top:40%;
+    left:50%;
+
+    animation-delay:6s;
+}
+
+@keyframes float{
+
+    0%{
+        transform:translateY(0px) translateX(0px);
+    }
+
+    50%{
+        transform:translateY(-40px) translateX(20px);
+    }
+
+    100%{
+        transform:translateY(0px) translateX(0px);
+    }
+}
+
+/* ========================= */
+/* STARS */
+/* ========================= */
+
+.stars{
+    position:absolute;
+    width:100%;
+    height:100%;
+}
+
+.stars span{
+    position:absolute;
+
+    background:white;
+
+    border-radius:50%;
+
+    opacity:0.6;
+
+    animation:blink linear infinite;
+}
+
+.stars span:nth-child(odd){
+    width:2px;
+    height:2px;
+
+    animation-duration:3s;
+}
+
+.stars span:nth-child(even){
+    width:4px;
+    height:4px;
+
+    animation-duration:5s;
+}
+
+@keyframes blink{
+
+    0%,100%{
+        opacity:0.2;
+    }
+
+    50%{
+        opacity:1;
+    }
+}
+
+/* ========================= */
+/* MAIN */
+/* ========================= */
+
+.container{
+    width:100%;
+    max-width:1400px;
+
+    display:flex;
+    gap:60px;
+
+    position:relative;
+    z-index:1;
+}
+
+/* ========================= */
+/* LEFT */
+/* ========================= */
+
+.left{
+    width:35%;
+
+    display:flex;
+    flex-direction:column;
+
+    align-items:center;
+
+    text-align:center;
+}
+
+.avatar-box{
+    position:relative;
+
+    width:220px;
+    height:220px;
+}
+
+.avatar{
+    width:100%;
+    height:100%;
+
+    border-radius:50%;
+
+    overflow:hidden;
+
+    border:5px solid rgba(255,255,255,0.15);
+
+    background:#fff;
+
+    box-shadow:0 0 30px rgba(255,255,255,0.15);
+}
+
+.avatar img{
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+}
+
+.online{
+    width:24px;
+    height:24px;
+
+    background:#00ff59;
+
+    border-radius:50%;
+
+    position:absolute;
+
+    right:15px;
+    bottom:20px;
+
+    border:4px solid #111;
+}
+
+h1{
+    margin-top:28px;
+
+    font-size:58px;
+    font-weight:800;
+}
+
+.desc{
+    margin-top:18px;
+
+    color:#c7c7c7;
+
+    font-size:24px;
+    line-height:1.7;
+}
+
+.info{
+    margin-top:28px;
+
+    color:#a8a8a8;
+
+    font-size:22px;
+    line-height:2;
+}
+
+/* ========================= */
+/* SOCIAL */
+/* ========================= */
+
+.socials{
+    margin-top:40px;
+
+    display:flex;
+    gap:20px;
+}
+
+.socials a{
+    width:68px;
+    height:68px;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,0.05);
+
+    border:1px solid rgba(255,255,255,0.08);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    text-decoration:none;
+
+    color:white;
+
+    font-size:28px;
+
+    transition:0.3s;
+}
+
+.socials a:hover{
+    transform:translateY(-6px) scale(1.08);
+
+    background:rgba(255,255,255,0.12);
+
+    box-shadow:0 0 20px rgba(255,255,255,0.15);
+}
+
+/* ========================= */
+/* DISCORD POPUP */
+/* ========================= */
+
+.discord-box{
+    position:relative;
+}
+
+.discord-popup{
+    position:absolute;
+
+    bottom:85px;
+    left:50%;
+
+    transform:translateX(-50%);
+
+    background:rgba(20,20,20,0.95);
+
+    border:1px solid rgba(255,255,255,0.1);
+
+    padding:10px 16px;
+
+    border-radius:14px;
+
+    color:white;
+
+    font-size:15px;
+
+    white-space:nowrap;
+
+    opacity:0;
+    pointer-events:none;
+
+    transition:0.3s;
+}
+
+.discord-box:hover .discord-popup{
+    opacity:1;
+
+    transform:translateX(-50%) translateY(-8px);
+}
+
+/* ========================= */
+/* RIGHT */
+/* ========================= */
+
+.right{
+    flex:1;
+}
+
+.video-title{
+    font-size:46px;
+    font-weight:700;
+
+    margin-bottom:24px;
+}
+
+.video-card{
+    background:rgba(255,255,255,0.05);
+
+    border:1px solid rgba(255,255,255,0.08);
+
+    backdrop-filter:blur(20px);
+
+    border-radius:28px;
+
+    padding:18px;
+}
+
+.video-card iframe{
+    width:100%;
+    height:650px;
+
+    border:none;
+
+    border-radius:20px;
+}
+
+/* ========================= */
+/* MOBILE */
+/* ========================= */
+
+@media(max-width:1100px){
+
+    body{
+        overflow:auto;
+    }
+
+    .container{
+        flex-direction:column;
+    }
+
+    .left{
+        width:100%;
+    }
+
+    h1{
+        font-size:42px;
+    }
+
+    .desc{
+        font-size:20px;
+    }
+
+    .info{
+        font-size:18px;
+    }
+
+    .video-title{
+        font-size:34px;
+    }
+
+    .video-card iframe{
+        height:400px;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- BACKGROUND -->
+
+<div class="bg">
+
+    <div class="blur blur1"></div>
+    <div class="blur blur2"></div>
+    <div class="blur blur3"></div>
+
+    <div class="stars">
+
+        <span style="top:5%;left:10%;"></span>
+        <span style="top:12%;left:80%;"></span>
+        <span style="top:18%;left:55%;"></span>
+        <span style="top:25%;left:35%;"></span>
+        <span style="top:30%;left:90%;"></span>
+
+        <span style="top:40%;left:15%;"></span>
+        <span style="top:45%;left:75%;"></span>
+        <span style="top:52%;left:60%;"></span>
+        <span style="top:58%;left:25%;"></span>
+
+        <span style="top:65%;left:85%;"></span>
+        <span style="top:70%;left:40%;"></span>
+        <span style="top:76%;left:12%;"></span>
+        <span style="top:82%;left:67%;"></span>
+
+        <span style="top:88%;left:50%;"></span>
+        <span style="top:92%;left:95%;"></span>
+
+    </div>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="container">
+
+    <!-- LEFT -->
+
+    <div class="left">
+
+        <div class="avatar-box">
+
+            <div class="avatar">
+
+                <img src="ava.jpeg">
+
+            </div>
+
+            <div class="online"></div>
+
+        </div>
+
+        <h1>Phan Công Khoa</h1>
+
+        <p class="desc">
+            My website, just it, hope u like it
+        </p>
+
+        <div class="info">
+            📍 Đà Nẵng, VN <br>
+            ✉️ wCordpollution@email.com
+        </div>
+
+        <!-- SOCIAL -->
+
+        <div class="socials">
+
+            <!-- TikTok -->
+
+            <a href="https://www.tiktok.com/@2name2wild"
+            target="_blank">
+
+                <i class="fa-brands fa-tiktok"></i>
+
+            </a>
+
+            <!-- YouTube -->
+
+            <a href="#">
+
+                <i class="fa-brands fa-youtube"></i>
+
+            </a>
+
+            <!-- Facebook -->
+
+            <a href="#">
+
+                <i class="fa-brands fa-facebook"></i>
+
+            </a>
+
+            <!-- Discord -->
+
+            <div class="discord-box">
+
+                <a href="https://discord.com"
+                target="_blank">
+
+                    <i class="fa-brands fa-discord"></i>
+
+                </a>
+
+                <div class="discord-popup">
+                    wcord0_0
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- RIGHT -->
+
+    <div class="right">
+
+        <div class="video-title">
+            Nyan
+        </div>
+
+        <div class="video-card">
+
+            <iframe
+                src="https://www.youtube.com/embed/2yJgwwDcgV8"
+                allowfullscreen>
+            </iframe>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
